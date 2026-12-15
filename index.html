@@ -8,8 +8,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
 <style id="page-style"></style>
-  <script type="module" crossorigin src="./assets/index-YmAANJQn.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DRFI031n.css">
+  <script type="module" crossorigin src="./assets/index-c2vurHVf.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DfpbfYhO.css">
 </head>
 <body>
 <div id="app">
@@ -137,7 +137,9 @@
     </div>
     <div class="panel" data-panel="review" hidden>
       <div class="group"><div class="col"><button data-cmd="find">🔍 찾기</button><button data-cmd="replace">⇄ 바꾸기</button></div><div class="glabel">찾기</div></div>
-      <div class="group note">메모·변경 내용 추적·맞춤법은 4단계에서 추가됩니다.</div>
+      <div class="group"><div class="col"><button data-cmd="spellToggle" id="b-spell" title="브라우저 기본 맞춤법 검사를 켜고 끕니다">ᵃᵇᶜ 맞춤법 검사</button><label>이름 <input id="rv-name" size="8" spellcheck="false" title="메모와 변경 내용에 붙는 이름"></label></div><div class="glabel">언어·이름</div></div>
+      <div class="group"><div class="row"><button data-cmd="cmNew" class="big" title="새 메모 (Ctrl+Alt+M)"><span class="ico">💬</span>새 메모</button><div class="col"><button data-cmd="cmPrev" title="이전 메모">◀ 이전</button><button data-cmd="cmNext" title="다음 메모">다음 ▶</button></div><div class="col"><button data-cmd="cmDelete" title="커서가 있는 메모 삭제">메모 삭제</button><button data-cmd="cmPane" id="b-cmpane" title="오른쪽 메모 창 보이기/숨기기">메모 창</button></div></div><div class="glabel">메모</div></div>
+      <div class="group"><div class="row"><button data-cmd="trackToggle" id="b-track" class="big" title="변경 내용 추적 (Ctrl+Shift+E)"><span class="ico">✎</span>변경 내용 추적</button><div class="col"><button data-cmd="tcPrev" title="이전 변경">◀ 이전</button><button data-cmd="tcNext" title="다음 변경">다음 ▶</button></div><div class="col"><div class="row"><button data-cmd="tcAccept" title="이 변경 수락">✔ 수락</button><button data-cmd="tcReject" title="이 변경 거부">✘ 거부</button></div><div class="row"><button data-cmd="tcAcceptAll">모두 수락</button><button data-cmd="tcRejectAll">모두 거부</button></div></div></div><div class="glabel">변경 내용</div></div>
     </div>
     <div class="panel" data-panel="table" hidden>
       <div class="group"><div class="col">
@@ -179,14 +181,17 @@
         <button data-cmd="zoomOut" title="축소">－</button><button data-cmd="zoom100">100%</button><button data-cmd="zoomIn" title="확대">＋</button><button data-cmd="zoomWidth">쪽 너비</button>
       </div><div class="glabel">확대/축소</div></div>
       <div class="group"><div class="row"><button data-cmd="navToggle" class="big" title="왼쪽에 제목 목록을 보여 줍니다"><span class="ico">☰</span>탐색 창</button></div><div class="glabel">표시</div></div>
+      <div class="group"><div class="row"><button data-cmd="readMode" class="big" title="읽기 모드 (Esc로 나가기)"><span class="ico">📖</span>읽기 모드</button><div class="col"><button data-cmd="darkToggle" id="b-dark" title="화면을 어둡게">🌙 다크 모드</button><label title="다크 모드에서 종이도 어둡게"><input type="checkbox" id="dark-paper"> 종이도 어둡게</label></div></div><div class="glabel">모드</div></div>
     </div>
   </section>
   <div id="mainrow">
   <aside id="navpane" hidden><div class="nv-head">탐색 <button data-cmd="navToggle" class="nv-x" title="닫기">✕</button></div><div id="navlist"></div></aside>
   <main id="workspace">
+    <div id="rdbar" hidden><b>읽기 모드</b><button data-cmd="readMode">나가기 <small>Esc</small></button></div>
     <div id="ppbar" hidden><b>인쇄 미리보기</b><span id="pp-info"></span><button data-cmd="ppPrev" title="앞 쪽 (PageUp)">◀</button><button data-cmd="ppNext" title="다음 쪽 (PageDown)">▶</button><button data-cmd="ppFit">한 쪽 보기</button><button data-cmd="ppWide">여러 쪽 보기</button><button data-cmd="ppPrint" class="primary">🖨 인쇄 <small>Enter</small></button><button data-cmd="ppPdf">PDF로 저장</button><button data-cmd="ppClose">닫기 <small>Esc</small></button></div>
     <div id="zoomer"><div id="paper"><div id="pages"></div><div id="pg-head" class="pg-hz"><span class="hf-c"></span></div><div id="editor"></div><div id="pg-tail"><span class="pg-fill"></span><span class="pg-fn"></span><span class="pg-fz"><span class="hf-c"></span></span></div><div id="hfedit" hidden><div class="hf-label"></div><div id="hfeditor"></div></div></div></div>
   </main>
+  <aside id="cmpane" hidden><div class="nv-head">메모 <button data-cmd="cmPane" class="nv-x" title="닫기">✕</button></div><div id="cmlist"></div></aside>
   </div>
   <footer id="statusbar">
     <span id="st-page">1 / 1쪽</span>
@@ -209,10 +214,12 @@
       <button data-cmd="saveAs">다른 이름으로 저장 <small>F12</small></button>
       <button data-cmd="printPreview">인쇄 미리보기·인쇄 <small>Ctrl+P</small></button>
       <button data-cmd="pdf">PDF로 내보내기</button>
+      <button data-cmd="tplSave">서식 파일로 저장</button>
+      <button data-cmd="tplExport">서식 파일(.dotx)로 내보내기</button>
       <label class="bs-opt"><input type="checkbox" id="opt-autofile"> 1분마다 파일에도 자동 저장</label>
-      <div class="bs-about">글월 3단계 · 모든 처리는 이 컴퓨터 안에서만 합니다.</div>
+      <div class="bs-about">글월 4단계 · 모든 처리는 이 컴퓨터 안에서만 합니다.</div>
     </div>
-    <div class="bs-main"><h2>최근 문서</h2><ul id="recentlist"></ul></div>
+    <div class="bs-main"><h2>서식 파일로 새 문서</h2><ul id="tpllist"></ul><h2>최근 문서</h2><ul id="recentlist"></ul></div>
   </div>
 
   <div id="findpanel" hidden>
@@ -227,7 +234,7 @@
   <div id="pastechip" hidden><button data-cmd="pasteKeep">서식 유지</button><button data-cmd="pasteText">텍스트만</button></div>
   <div id="modal" hidden><div class="box"><div class="msg"></div><div class="btns"></div></div></div>
   <div id="toast" hidden></div>
-  <input type="file" id="fallbackfile" accept=".docx" hidden>
+  <input type="file" id="fallbackfile" accept=".docx,.dotx" hidden>
   <input type="file" id="imagefile" accept="image/*" hidden>
 </div>
 </body>
