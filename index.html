@@ -8,8 +8,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
 <style id="page-style"></style>
-  <script type="module" crossorigin src="./assets/index-C5o5SwQ8.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D5ZWcdLJ.css">
+  <script type="module" crossorigin src="./assets/index-xKdb_UBu.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D7uJ98AC.css">
 </head>
 <body>
 <div id="app">
@@ -32,6 +32,8 @@
     <button data-tab="refs" class="tab">참조</button>
     <button data-tab="review" class="tab">검토</button>
     <button data-tab="view" class="tab">보기</button>
+    <button data-tab="table" class="tab ctx" hidden>표 디자인·레이아웃</button>
+    <button data-tab="picture" class="tab ctx" hidden>그림 서식</button>
   </nav>
   <section id="ribbon">
     <div class="panel" data-panel="home">
@@ -92,9 +94,28 @@
     </div>
     <div class="panel" data-panel="insert" hidden>
       <div class="group"><div class="row"><button data-cmd="pageBreak" class="big" title="쪽 나눔 (Ctrl+Enter)"><span class="ico">⤓</span>쪽 나눔</button></div><div class="glabel">페이지</div></div>
-      <div class="group note">표·그림·링크·특수문자·가로줄은 2단계에서 추가됩니다.</div>
+      <div class="group"><div class="row"><button data-cmd="tableMenu" class="big" title="표 삽입"><span class="ico">▦</span>표 ▾</button></div><div class="glabel">표</div></div>
+      <div class="group"><div class="row"><button data-cmd="imageFile" class="big" title="그림 삽입 (붙여넣기·끌어다 놓기도 됩니다)"><span class="ico">🖼</span>그림</button></div><div class="glabel">그림</div></div>
+      <div class="group"><div class="row"><button data-cmd="link" class="big" title="링크 (Ctrl+K)"><span class="ico">🔗</span>링크</button></div><div class="glabel">링크</div></div>
+      <div class="group"><div class="row">
+        <button data-cmd="editHeader" class="big" title="머리글 편집 (위쪽 여백을 두 번 클릭해도 됩니다)"><span class="ico">▔</span>머리글</button>
+        <button data-cmd="editFooter" class="big" title="바닥글 편집 (아래쪽 여백을 두 번 클릭해도 됩니다)"><span class="ico">▁</span>바닥글</button>
+        <button data-cmd="pageNumMenu" class="big" title="쪽 번호"><span class="ico">#</span>쪽 번호 ▾</button>
+      </div><div class="glabel">머리글/바닥글</div></div>
+      <div class="group"><div class="row">
+        <button data-cmd="symbolMenu" class="big" title="기호·특수 문자"><span class="ico">Ω</span>기호 ▾</button>
+        <button data-cmd="hr" class="big" title="가로줄 (빈 줄에서 --- 입력 후 Enter도 됩니다)"><span class="ico">―</span>가로줄</button>
+      </div><div class="glabel">기호</div></div>
     </div>
     <div class="panel" data-panel="layout" hidden>
+      <div class="group"><div class="col">
+        <label>용지 <select id="p-size"><option value="A4">A4 (210×297)</option><option value="B5">B5 (182×257)</option><option value="Letter">Letter (216×279)</option><option value="A5">A5 (148×210)</option><option value="Legal">Legal (216×356)</option><option value="custom" disabled>사용자 지정</option></select></label>
+        <label>방향 <select id="p-orient"><option value="portrait">세로</option><option value="landscape">가로</option></select></label>
+      </div><div class="glabel">용지</div></div>
+      <div class="group"><div class="col">
+        <label>여백 <select id="p-margin"><option value="normal">보통 (25.4mm)</option><option value="narrow">좁게 (12.7mm)</option><option value="moderate">중간 (위아래 25.4 · 좌우 19.1)</option><option value="wide">넓게 (위아래 25.4 · 좌우 50.8)</option><option value="hwp">한국식 (위 20 · 아래 15 · 좌우 30)</option><option value="custom">사용자 지정…</option></select></label>
+        <button data-cmd="pageDialog">쪽 설정 자세히…</button>
+      </div><div class="glabel">여백</div></div>
       <div class="group"><div class="col">
         <label>왼쪽 들여쓰기 <input type="number" id="l-indent" step="2" min="0"> pt</label>
         <label>첫 줄 <input type="number" id="l-first" step="2"> pt <small>(음수 = 내어쓰기)</small></label>
@@ -106,12 +127,46 @@
       <div class="group"><div class="col">
         <label>줄 간격 <input type="number" id="l-line" step="0.05" min="0.5" max="5"> 배</label>
       </div><div class="glabel">줄</div></div>
-      <div class="group note">용지 크기·방향·여백은 2단계에서 추가됩니다. 열린 문서의 용지 설정은 그대로 유지됩니다.</div>
     </div>
     <div class="panel" data-panel="refs" hidden><div class="group note">목차·각주는 3단계에서 추가됩니다.</div></div>
     <div class="panel" data-panel="review" hidden>
       <div class="group"><div class="col"><button data-cmd="find">🔍 찾기</button><button data-cmd="replace">⇄ 바꾸기</button></div><div class="glabel">찾기</div></div>
       <div class="group note">메모·변경 내용 추적·맞춤법은 4단계에서 추가됩니다.</div>
+    </div>
+    <div class="panel" data-panel="table" hidden>
+      <div class="group"><div class="col">
+        <div class="row"><button data-cmd="rowAbove">⤒ 위에 행</button><button data-cmd="rowBelow">⤓ 아래에 행</button></div>
+        <div class="row"><button data-cmd="colLeft">⇤ 왼쪽에 열</button><button data-cmd="colRight">⇥ 오른쪽에 열</button></div>
+      </div><div class="glabel">삽입</div></div>
+      <div class="group"><div class="col">
+        <div class="row"><button data-cmd="delRow">행 삭제</button><button data-cmd="delCol">열 삭제</button></div>
+        <div class="row"><button data-cmd="delTable">표 삭제</button></div>
+      </div><div class="glabel">삭제</div></div>
+      <div class="group"><div class="col">
+        <button data-cmd="mergeCells" title="선택한 셀을 하나로">셀 병합</button>
+        <button data-cmd="splitCell" title="병합된 셀을 나눔">셀 분할</button>
+      </div><div class="glabel">병합</div></div>
+      <div class="group"><div class="col">
+        <div class="row"><button data-cmd="bordersAll" title="모든 테두리">▦ 모두</button><button data-cmd="bordersOuter" title="바깥쪽 테두리">▢ 바깥쪽</button><button data-cmd="bordersNone" title="테두리 없음">⬚ 없음</button></div>
+        <div class="row"><span class="split"><button data-cmd="shadeApply" class="colorbtn" title="셀 음영"><span>▧</span><i id="shadebar"></i></button><button data-cmd="shadeMenu" class="arrow" title="셀 음영 색">▾</button></span></div>
+      </div><div class="glabel">테두리·음영</div></div>
+      <div class="group"><div class="col">
+        <div class="row"><button data-cmd="vTop" title="위쪽 맞춤">⬆ 위</button><button data-cmd="vMiddle" title="가운데 맞춤">↕ 가운데</button><button data-cmd="vBottom" title="아래쪽 맞춤">⬇ 아래</button></div>
+        <div class="row"><button data-cmd="tAlignLeft" title="표를 왼쪽에">표 ⬅</button><button data-cmd="tAlignCenter" title="표를 가운데에">표 ↔</button><button data-cmd="tAlignRight" title="표를 오른쪽에">표 ➡</button><button data-cmd="distCols" title="열 너비를 똑같이">열 너비 같게</button></div>
+      </div><div class="glabel">맞춤</div></div>
+    </div>
+    <div class="panel" data-panel="picture" hidden>
+      <div class="group"><div class="col">
+        <button data-cmd="wrapInline">줄 안 (글자처럼)</button>
+        <div class="row"><button data-cmd="wrapLeft">정사각형 · 왼쪽</button><button data-cmd="wrapRight">정사각형 · 오른쪽</button></div>
+      </div><div class="glabel">텍스트 줄 바꿈</div></div>
+      <div class="group"><div class="col">
+        <label>너비 <input type="number" id="img-w" min="16" step="10"> px</label>
+        <div class="row"><button data-cmd="imgReset">원래 크기</button><button data-cmd="imgFit">본문 너비에 맞춤</button></div>
+      </div><div class="glabel">크기 (비율 유지)</div></div>
+      <div class="group"><div class="col">
+        <label>대체 글 <input id="img-alt" placeholder="그림 설명" spellcheck="false"></label>
+      </div><div class="glabel">접근성</div></div>
     </div>
     <div class="panel" data-panel="view" hidden>
       <div class="group"><div class="row">
@@ -120,7 +175,7 @@
     </div>
   </section>
   <main id="workspace">
-    <div id="zoomer"><div id="paper"><div id="pagemarks"></div><div id="editor"></div></div></div>
+    <div id="zoomer"><div id="paper"><div id="pages"></div><div id="pg-head" class="pg-hz"><span class="hf-c"></span></div><div id="editor"></div><div id="pg-tail"><span class="pg-fill"></span><span class="pg-fz"><span class="hf-c"></span></span></div><div id="hfedit" hidden><div class="hf-label"></div><div id="hfeditor"></div></div></div></div>
   </main>
   <footer id="statusbar">
     <span id="st-page">1 / 1쪽</span>
@@ -143,7 +198,7 @@
       <button data-cmd="saveAs">다른 이름으로 저장 <small>F12</small></button>
       <button data-cmd="pdf">PDF로 내보내기 <small>Ctrl+P</small></button>
       <label class="bs-opt"><input type="checkbox" id="opt-autofile"> 1분마다 파일에도 자동 저장</label>
-      <div class="bs-about">글월 1단계 · 모든 처리는 이 컴퓨터 안에서만 합니다.</div>
+      <div class="bs-about">글월 2단계 · 모든 처리는 이 컴퓨터 안에서만 합니다.</div>
     </div>
     <div class="bs-main"><h2>최근 문서</h2><ul id="recentlist"></ul></div>
   </div>
@@ -161,6 +216,7 @@
   <div id="modal" hidden><div class="box"><div class="msg"></div><div class="btns"></div></div></div>
   <div id="toast" hidden></div>
   <input type="file" id="fallbackfile" accept=".docx" hidden>
+  <input type="file" id="imagefile" accept="image/*" hidden>
 </div>
 </body>
 </html>
