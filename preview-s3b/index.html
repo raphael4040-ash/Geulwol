@@ -8,8 +8,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
 <style id="page-style"></style>
-  <script type="module" crossorigin src="./assets/index-BzcZMgoK.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-NVQCoa31.css">
+  <script type="module" crossorigin src="./assets/index-sOvpOyHL.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BlzdXjdd.css">
 </head>
 <body>
 <div id="app">
@@ -173,11 +173,15 @@
       <div class="group"><div class="row">
         <button data-cmd="zoomOut" title="축소">－</button><button data-cmd="zoom100">100%</button><button data-cmd="zoomIn" title="확대">＋</button><button data-cmd="zoomWidth">쪽 너비</button>
       </div><div class="glabel">확대/축소</div></div>
+      <div class="group"><div class="row"><button data-cmd="navToggle" class="big" title="왼쪽에 제목 목록을 보여 줍니다"><span class="ico">☰</span>탐색 창</button></div><div class="glabel">표시</div></div>
     </div>
   </section>
+  <div id="mainrow">
+  <aside id="navpane" hidden><div class="nv-head">탐색 <button data-cmd="navToggle" class="nv-x" title="닫기">✕</button></div><div id="navlist"></div></aside>
   <main id="workspace">
     <div id="zoomer"><div id="paper"><div id="pages"></div><div id="pg-head" class="pg-hz"><span class="hf-c"></span></div><div id="editor"></div><div id="pg-tail"><span class="pg-fill"></span><span class="pg-fz"><span class="hf-c"></span></span></div><div id="hfedit" hidden><div class="hf-label"></div><div id="hfeditor"></div></div></div></div>
   </main>
+  </div>
   <footer id="statusbar">
     <span id="st-page">1 / 1쪽</span>
     <span id="st-chars"></span>
