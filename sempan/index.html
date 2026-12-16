@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0E7490">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="./assets/index-CvKIp2oo.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BdSGS_Ma.css">
+  <script type="module" crossorigin src="./assets/index-BHhGPe5Y.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DdYE5lAB.css">
 </head>
 <body>
 <div id="app">
@@ -26,6 +26,8 @@
   <nav id="tabs">
     <button data-tab="file" class="tab file-tab">파일</button>
     <button data-tab="home" class="tab active">홈</button>
+    <button data-tab="insert" class="tab">삽입</button>
+    <button data-tab="layout" class="tab">페이지 레이아웃</button>
     <button data-tab="formula" class="tab">수식</button>
     <button data-tab="data" class="tab">데이터</button>
     <button data-tab="view" class="tab">보기</button>
@@ -132,6 +134,44 @@
         <div class="glabel">편집</div>
       </div>
     </div>
+    <div class="panel" data-panel="insert" hidden>
+      <div class="group"><div class="row">
+        <button data-cmd="chartCol" class="big" title="세로 막대형 차트"><span class="ico ich">▥</span>세로 막대</button>
+        <button data-cmd="chartBar" class="big" title="가로 막대형 차트"><span class="ico ich">☰</span>가로 막대</button>
+        <button data-cmd="chartLine" class="big" title="꺾은선형 차트"><span class="ico ich">⟋</span>꺾은선</button>
+        <button data-cmd="chartArea" class="big" title="영역형 차트"><span class="ico ich">◭</span>영역</button>
+        <button data-cmd="chartPie" class="big" title="원형 차트"><span class="ico ich">◔</span>원형</button>
+        <button data-cmd="chartDoughnut" class="big" title="도넛형 차트"><span class="ico ich">◎</span>도넛</button>
+        <button data-cmd="chartScatter" class="big" title="분산형 차트"><span class="ico ich">⁘</span>분산형</button>
+      </div><div class="glabel">차트</div></div>
+      <div class="group"><div class="col">
+        <button data-cmd="chartEdit" title="선택한 차트 편집 (차트를 두 번 눌러도 됩니다)">✎ 차트 편집</button>
+        <button data-cmd="chartDelete" title="선택한 차트 삭제 (Delete)">✕ 차트 삭제</button>
+      </div><div class="glabel">선택한 차트</div></div>
+      <div class="group note"><div>데이터 범위를 선택하고 차트 종류를 누르세요. 차트는 끌어서 옮기고, 모서리를 끌어 크기를 바꿉니다.</div></div>
+    </div>
+    <div class="panel" data-panel="layout" hidden>
+      <div class="group"><div class="row">
+        <button data-menu="margins" class="big"><span class="ico">⬚</span>여백 ▾</button>
+        <button data-menu="orient" class="big"><span class="ico">⤾</span>용지 방향 ▾</button>
+        <button data-menu="paper" class="big"><span class="ico">▯</span>크기 ▾</button>
+        <button data-menu="parea" class="big"><span class="ico">⬒</span>인쇄 영역 ▾</button>
+        <button data-menu="breaks" class="big"><span class="ico">⤓</span>나누기 ▾</button>
+        <button data-cmd="printTitles" class="big" title="반복할 행·열, 머리글·바닥글"><span class="ico">⇶</span>인쇄 제목</button>
+      </div><div class="glabel">페이지 설정</div></div>
+      <div class="group"><div class="row">
+        <button data-menu="fit" class="big"><span class="ico">⤢</span>배율 맞춤 ▾</button>
+      </div><div class="glabel">크기 조정</div></div>
+      <div class="group"><div class="col">
+        <label><input type="checkbox" id="opt-pgrid"> 눈금선 인쇄</label>
+        <label><input type="checkbox" id="opt-pheads"> 머리글 인쇄</label>
+        <label><input type="checkbox" id="opt-breaks"> 페이지 나누기 보기</label>
+      </div><div class="glabel">시트 옵션</div></div>
+      <div class="group"><div class="row">
+        <button data-cmd="pageSetup" class="big"><span class="ico">⚙</span>페이지 설정…</button>
+        <button data-cmd="printPreview" class="big" title="인쇄 미리 보기 (Ctrl+P)"><span class="ico">🖨</span>인쇄…</button>
+      </div><div class="glabel">인쇄</div></div>
+    </div>
     <div class="panel" data-panel="formula" hidden>
       <div class="group"><div class="row">
         <button data-cmd="fnDialog" class="big" title="함수 삽입 (Shift+F3)"><span class="ico">ƒx</span>함수 삽입</button>
@@ -207,6 +247,7 @@
     <button data-cmd="open">열기</button>
     <button data-cmd="save">저장</button>
     <button data-cmd="saveAs">다른 이름으로 저장</button>
+    <button data-cmd="printPreview">인쇄</button>
     <button data-cmd="exportCsv">CSV로 내보내기</button>
     <button data-cmd="about">정보</button>
   </div>
