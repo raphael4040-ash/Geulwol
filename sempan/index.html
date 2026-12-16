@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>셈판</title>
-<meta name="theme-color" content="#0E7490">
+<meta name="theme-color" content="#1E7B45">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="./assets/index-BHhGPe5Y.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DdYE5lAB.css">
+  <script type="module" crossorigin src="./assets/index-DLsfP9lG.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-gsjPgk-3.css">
 </head>
 <body>
 <div id="app">
@@ -187,6 +187,10 @@
         <button data-cmd="showFormulas" title="수식 표시 (Ctrl+`)">ƒ 수식 표시</button>
         <button data-cmd="recalc" title="지금 계산 (F9)">⟳ 지금 계산</button>
       </div><div class="glabel">계산</div></div>
+      <div class="group"><div class="col">
+        <button data-cmd="defineName" title="선택 범위에 이름 붙이기">🏷 이름 정의</button>
+        <button data-cmd="nameManager" title="이름 관리자 (Ctrl+F3)">☰ 이름 관리자</button>
+      </div><div class="glabel">정의된 이름</div></div>
       <div class="group note"><div>셈판이 아직 모르는 함수가 든 파일은, 파일에 저장된 마지막 결과를 그대로 보여 줍니다.</div></div>
     </div>
     <div class="panel" data-panel="data" hidden>
@@ -204,6 +208,19 @@
         <button data-cmd="find" class="big" title="찾기 (Ctrl+F)"><span class="ico">🔍</span>찾기</button>
         <button data-cmd="replace" class="big" title="바꾸기 (Ctrl+H)"><span class="ico">⇄</span>바꾸기</button>
       </div><div class="glabel">찾기</div></div>
+      <div class="group"><div class="row">
+        <button data-cmd="textToCols" class="big" title="한 열의 글을 구분 기호로 여러 열에 나누기"><span class="ico">⫼</span>텍스트 나누기</button>
+        <button data-cmd="removeDup" class="big" title="같은 행 지우기"><span class="ico">⧉</span>중복 제거</button>
+        <button data-cmd="dataValidation" class="big" title="넣을 수 있는 값 제한, 목록 고르기"><span class="ico">☑</span>데이터 유효성</button>
+      </div><div class="glabel">데이터 도구</div></div>
+      <div class="group"><div class="row">
+        <button data-cmd="pivot" class="big" title="피벗 표 만들기"><span class="ico">⊞</span>피벗 표</button>
+        <div class="col">
+          <button data-cmd="pivotRefresh" title="이 시트의 피벗 표를 원본으로 다시 계산">⟳ 새로 고침</button>
+          <button data-cmd="pivotRefreshAll" title="모든 피벗 표 새로 고침">⟳ 모두 새로 고침</button>
+          <button data-cmd="pivotEdit" title="선택한 피벗 표의 행·열·값 바꾸기">✎ 피벗 고치기</button>
+        </div>
+      </div><div class="glabel">피벗</div></div>
     </div>
     <div class="panel" data-panel="view" hidden>
       <div class="group"><div class="col">
@@ -222,7 +239,7 @@
     </div>
   </section>
   <div id="fbar">
-    <input id="namebox" title="이름 상자: 주소를 쓰고 Enter (예: B5, A1:C10)" spellcheck="false">
+    <input id="namebox" title="이름 상자: 주소나 이름을 쓰고 Enter (예: B5, A1:C10). 새 이름을 쓰면 선택 범위에 이름이 붙습니다" spellcheck="false"><button id="namebtn" title="정의된 이름으로 가기">▾</button>
     <button id="fxbtn" data-cmd="fnDialog" title="함수 삽입">ƒx</button>
     <textarea id="fx" rows="1" spellcheck="false" aria-label="수식 입력줄"></textarea>
   </div>
@@ -260,7 +277,8 @@
 <div id="popup" hidden></div>
 <div id="ctxmenu" hidden></div>
 <div id="modal" hidden><div class="box"><div class="msg"></div><div class="btns"></div></div></div>
-<div id="toast" hidden></div>
+<div id="busy" hidden><div class="spin"></div><span></span></div>
+  <div id="toast" hidden></div>
 <input type="file" id="fileinput" accept=".xlsx,.csv" hidden>
 </body>
 </html>
