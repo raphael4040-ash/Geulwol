@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0E7490">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="./assets/index-BP5-vO7Y.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-LQoD7dhz.css">
+  <script type="module" crossorigin src="./assets/index-CvKIp2oo.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BdSGS_Ma.css">
 </head>
 <body>
 <div id="app">
@@ -27,6 +27,7 @@
     <button data-tab="file" class="tab file-tab">파일</button>
     <button data-tab="home" class="tab active">홈</button>
     <button data-tab="formula" class="tab">수식</button>
+    <button data-tab="data" class="tab">데이터</button>
     <button data-tab="view" class="tab">보기</button>
   </nav>
   <section id="ribbon">
@@ -78,6 +79,7 @@
             <button data-cmd="hRight" title="오른쪽 맞춤">⫸</button>
             <button data-cmd="indentDec" title="내어쓰기">⇤</button>
             <button data-cmd="indentInc" title="들여쓰기">⇥</button>
+            <div class="split"><button data-cmd="mergeCenter" title="병합하고 가운데 맞춤">⊞ 병합</button><button data-menu="merge" class="arrow" title="병합 종류">▾</button></div>
           </div>
         </div>
         <div class="glabel">맞춤</div>
@@ -105,6 +107,12 @@
       </div>
       <div class="group">
         <div class="col">
+          <button data-menu="cf" title="조건부 서식">▥ 조건부 서식 ▾</button>
+        </div>
+        <div class="glabel">스타일</div>
+      </div>
+      <div class="group">
+        <div class="col">
           <button data-menu="insert" title="행·열·시트 넣기">➕ 삽입 ▾</button>
           <button data-menu="delete" title="행·열·시트 지우기">➖ 삭제 ▾</button>
           <button data-menu="format" title="행 높이·열 너비·숨기기">▤ 서식 ▾</button>
@@ -116,6 +124,10 @@
           <div class="split"><button data-cmd="autosum" title="자동 합계 (Alt+=)">Σ 자동 합계</button><button data-menu="autosum" class="arrow">▾</button></div>
           <button data-menu="fill-series" title="채우기">⬇ 채우기 ▾</button>
           <button data-menu="clear" title="지우기">⌫ 지우기 ▾</button>
+        </div>
+        <div class="col">
+          <button data-menu="sortfilter" title="정렬 및 필터">⇅ 정렬 및 필터 ▾</button>
+          <button data-menu="findsel" title="찾기 및 선택">🔍 찾기 및 선택 ▾</button>
         </div>
         <div class="glabel">편집</div>
       </div>
@@ -137,6 +149,22 @@
       </div><div class="glabel">계산</div></div>
       <div class="group note"><div>셈판이 아직 모르는 함수가 든 파일은, 파일에 저장된 마지막 결과를 그대로 보여 줍니다.</div></div>
     </div>
+    <div class="panel" data-panel="data" hidden>
+      <div class="group"><div class="row">
+        <button data-cmd="sortAsc" class="big" title="오름차순 정렬"><span class="ico">↑가</span>오름차순</button>
+        <button data-cmd="sortDesc" class="big" title="내림차순 정렬"><span class="ico">↓하</span>내림차순</button>
+        <button data-cmd="sortCustom" class="big" title="여러 기준으로 정렬"><span class="ico">⇅</span>정렬…</button>
+        <button data-cmd="filter" class="big" title="필터 (Ctrl+Shift+L)"><span class="ico">⏷</span>필터</button>
+        <div class="col">
+          <button data-cmd="filterClear" title="필터 조건 모두 지우기">✕ 지우기</button>
+          <button data-cmd="filterReapply" title="바뀐 데이터에 필터 다시 적용">⟳ 다시 적용</button>
+        </div>
+      </div><div class="glabel">정렬 및 필터</div></div>
+      <div class="group"><div class="row">
+        <button data-cmd="find" class="big" title="찾기 (Ctrl+F)"><span class="ico">🔍</span>찾기</button>
+        <button data-cmd="replace" class="big" title="바꾸기 (Ctrl+H)"><span class="ico">⇄</span>바꾸기</button>
+      </div><div class="glabel">찾기</div></div>
+    </div>
     <div class="panel" data-panel="view" hidden>
       <div class="group"><div class="col">
         <label><input type="checkbox" id="opt-grid" checked> 눈금선</label>
@@ -148,6 +176,9 @@
         <button data-cmd="zoom100" class="big"><span class="ico">100</span>100%</button>
         <button data-cmd="zoomOut" class="big"><span class="ico">🔎</span>축소</button>
       </div><div class="glabel">확대/축소</div></div>
+      <div class="group"><div class="row">
+        <button data-menu="freeze" class="big" title="틀 고정"><span class="ico">⊟</span>틀 고정 ▾</button>
+      </div><div class="glabel">창</div></div>
     </div>
   </section>
   <div id="fbar">
