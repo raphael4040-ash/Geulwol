@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
 <style id="page-style"></style>
-  <script type="module" crossorigin src="./assets/index-C0Sxr892.js"></script>
+  <script type="module" crossorigin src="./assets/index-CKc0-yH3.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-CPpOOcSU.css">
 </head>
 <body>
@@ -65,7 +65,7 @@
       <div class="group"><div class="col">
         <div class="row">
           <button data-cmd="bulletList" title="글머리 기호 (Ctrl+Shift+L)">•≡</button>
-          <button data-cmd="orderedList" title="번호 매기기">1≡</button>
+          <span class="split"><button data-cmd="orderedList" title="번호 매기기">1≡</button><button data-cmd="numberingMenu" class="arrow" title="번호 다시 매기기·이어 매기기">▾</button></span>
           <button data-cmd="outdent" title="내어쓰기 (Ctrl+Shift+M / Shift+Tab)">⇤</button>
           <button data-cmd="indent" title="들여쓰기 (Ctrl+M / Tab)">⇥</button>
           <select id="linespacing" title="줄 간격 (Ctrl+1 / Ctrl+5 / Ctrl+2)">
@@ -231,6 +231,8 @@
     <div class="row"><input id="find-q" placeholder="찾을 내용" spellcheck="false"><span id="find-count"></span>
       <button data-cmd="findPrev" title="이전 (Shift+Enter)">▲</button><button data-cmd="findNext" title="다음 (Enter)">▼</button>
       <label title="대/소문자 구분"><input type="checkbox" id="find-case">Aa</label>
+      <label title="단어 단위로"><input type="checkbox" id="find-word">단어</label>
+      <label title="정규식 (바꿀 내용에 $1 등 사용)"><input type="checkbox" id="find-re">.*</label>
       <button data-cmd="findClose" title="닫기 (Esc)">✕</button></div>
     <div class="row" id="replrow"><input id="find-r" placeholder="바꿀 내용" spellcheck="false">
       <button data-cmd="replaceOne">바꾸기</button><button data-cmd="replaceAll">모두 바꾸기</button></div>
