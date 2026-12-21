@@ -1,28 +1,35 @@
+<!-- 자동 생성: scripts/mkpad.mjs (index.html 을 고치세요) -->
 <!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>글월</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, interactive-widget=resizes-content">
+<title>글월 패드</title>
 <meta name="theme-color" content="#3B5BDB">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<meta name="mobile-web-app-capable" content="yes">
+<script>window.__GEULWOL_PAD = true /* 패드용 화면 표시: main.js 보다 먼저 */</script>
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
 <style id="page-style"></style>
-  <script type="module" crossorigin src="./assets/main-B5D-THPz.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/main-CPpOOcSU.css">
+  <script type="module" crossorigin src="../assets/pad-DTuBKwuO.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/main-CbAc3lJo.js">
+  <link rel="stylesheet" crossorigin href="../assets/main-CPpOOcSU.css">
+  <link rel="stylesheet" crossorigin href="../assets/pad-BhKMiH85.css">
 </head>
-<body>
+<body class="pad">
 <div id="app">
   <header id="titlebar">
-    <img src="./icons/icon.svg" class="logo" alt="">
+    <img src="../icons/icon.svg" class="logo" alt="">
     <span class="appname">글월</span>
     <div class="qa">
+      <button data-cmd="open" title="열기">📂</button>
       <button data-cmd="save" title="저장 (Ctrl+S)">💾</button>
       <button data-cmd="undo" title="실행 취소 (Ctrl+Z)">↶</button>
       <button data-cmd="redo" title="다시 실행 (Ctrl+Y)">↷</button>
     </div>
     <span id="docname">새 문서</span><span id="dirty" title="저장하지 않은 변경 내용"></span>
     <span id="savestate"></span>
+    <div class="padtools"><button id="pad-kbd" title="화면 키보드 닫기">⌨ 닫기</button></div>
   </header>
   <nav id="tabs">
     <button data-tab="file" class="tab file-tab">파일</button>
