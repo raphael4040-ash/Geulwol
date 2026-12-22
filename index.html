@@ -8,8 +8,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
 <style id="page-style"></style>
-  <script type="module" crossorigin src="./assets/main-CbAc3lJo.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/main-CPpOOcSU.css">
+  <script type="module" crossorigin src="./assets/main-x_R7vm8J.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-Bc5P6mFY.css">
 </head>
 <body>
 <div id="app">
@@ -62,6 +62,12 @@
           <span class="split"><button data-cmd="hlApply" title="형광펜" class="colorbtn"><span>🖍</span><i id="hlbar"></i></button><button data-cmd="hlMenu" class="arrow" title="형광펜 색 고르기">▾</button></span>
         </div>
       </div><div class="glabel">글꼴</div></div>
+      <div class="group"><div class="col">
+        <div class="row cwbox" title="장평: 글자 폭 (%). Alt+Shift+J 좁게 · Alt+Shift+K 넓게"><span class="u">장평</span><input type="number" id="cw-scale" list="cwlist" step="1" min="50" max="200" title="장평 (%) — 100이 보통"><span class="u">%</span><button data-cmd="cwNarrow" title="장평 좁게 (Alt+Shift+J)">◂</button><button data-cmd="cwWide" title="장평 넓게 (Alt+Shift+K)">▸</button></div>
+        <div class="row cwbox" title="자간: 글자 사이 (글자 크기의 %). Alt+Shift+N 좁게 · Alt+Shift+W 넓게"><span class="u">자간</span><input type="number" id="cs-pct" list="cslist" step="1" min="-50" max="50" title="자간 (글자 크기의 %) — 0이 보통, 음수면 좁게"><span class="u">%</span><button data-cmd="csNarrow" title="자간 좁게 (Alt+Shift+N)">◂</button><button data-cmd="csWide" title="자간 넓게 (Alt+Shift+W)">▸</button></div>
+        <datalist id="cwlist"><option>80</option><option>85</option><option>90</option><option>95</option><option>100</option><option>105</option><option>110</option><option>120</option></datalist>
+        <datalist id="cslist"><option>-10</option><option>-5</option><option>-3</option><option>0</option><option>3</option><option>5</option><option>10</option></datalist>
+      </div><div class="glabel">장평·자간</div></div>
       <div class="group"><div class="col">
         <div class="row">
           <button data-cmd="bulletList" title="글머리 기호 (Ctrl+Shift+L)">•≡</button>
@@ -119,6 +125,7 @@
       </div><div class="glabel">여백</div></div>
       <div class="group"><div class="row"><button data-cmd="sectionBreak" class="big" title="구역 나누기: 다음 쪽부터 새 구역 (구역마다 방향·머리글을 따로)"><span class="ico">§</span>구역 나누기</button>
         <div class="col"><button data-cmd="cols1" title="1단">▯ 1단</button><button data-cmd="cols2" title="선택한 문단을 2단으로">▯▯ 2단</button><button data-cmd="cols3" title="선택한 문단을 3단으로">▯▯▯ 3단</button></div><div class="col"><button data-cmd="colBreak" title="단 나누기: 다음 단에서 이어 씁니다 (Ctrl+Shift+Enter)">⇥ 단 나누기</button></div></div><div class="glabel">나누기 · 단</div></div>
+      <div class="group"><div class="row"><button data-cmd="fitShrink" class="big" title="조금 넘친 문서를 한 쪽 줄입니다: 문단 간격·줄 간격·자간·글자 크기를 조금씩 줄여 봅니다 (Ctrl+Z로 한 번에 되돌림)"><span class="ico">⇲</span>한 쪽<br>줄이기</button><button data-cmd="fitOne" class="big" title="문서 전체를 한 쪽에 맞춥니다 (글자는 80%·8pt까지만 줄임, Ctrl+Z로 한 번에 되돌림)"><span class="ico">▣</span>한 쪽에<br>맞추기</button></div><div class="glabel">쪽 맞추기</div></div>
       <div class="group"><div class="row"><button data-cmd="watermarkMenu" class="big" title="쪽마다 글 뒤에 흐린 글자를 깝니다"><span class="ico">⧄</span>워터마크 ▾</button></div><div class="glabel">쪽 배경</div></div>
       <div class="group"><div class="col">
         <label>왼쪽 들여쓰기 <input type="number" id="l-indent" step="2" min="0"> pt</label>
@@ -241,7 +248,7 @@
   <div id="pastechip" hidden><button data-cmd="pasteKeep">서식 유지</button><button data-cmd="pasteText">텍스트만</button></div>
   <div id="modal" hidden><div class="box"><div class="msg"></div><div class="btns"></div></div></div>
   <div id="toast" hidden></div>
-  <input type="file" id="fallbackfile" accept=".docx,.dotx" hidden>
+  <input type="file" id="fallbackfile" accept=".docx,.dotx,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.wordprocessingml.template" hidden>
   <input type="file" id="imagefile" accept="image/*" hidden>
 </div>
 </body>
