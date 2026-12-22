@@ -1,0 +1,18 @@
+{
+  "name": "셈판 패드",
+  "short_name": "셈판 패드",
+  "description": "패드에서 쓰는 .xlsx 표 계산 프로그램 (기기 안에서만 동작)",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#EEF2F3",
+  "theme_color": "#1E7B45",
+  "icons": [
+    { "src": "../icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "../icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "../icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "../icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
