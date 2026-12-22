@@ -9,8 +9,8 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return
   // 같은 사이트 안 다른 앱 폴더(예: 셈판)는 건드리지 않는다
   const rel = req.url.startsWith(self.registration.scope) ? req.url.slice(self.registration.scope.length) : null
-  if (rel == null || (/^[^?#]*//.test(rel) && !/^(assets|icons|pad)//.test(rel))) return
+  if (rel == null || (/^[^?#]*\//.test(rel) && !/^(assets|icons|pad)\//.test(rel))) return
   // 지금 판의 캐시를 먼저 본다. caches.match 는 먼저 만든(옛) 캐시부터 찾으므로 그대로 쓰면 한 판 늦은 화면이 나온다
   const own = () => caches.open(CACHE)
-  e.respondWith(own().then(c => c.match(req, { ignoreSearch: true })).then(hit => hit || caches.keys().then(ks => ks.filter(k => k.startsWith('sempan-')).reduce((p, k) => p.then(h => h || caches.open(k).then(c => c.match(req, { ignoreSearch: true }))), Promise.resolve(undefined)))).then(hit => hit || fetch(req).then(res => { if (res.ok) { const copy = res.clone(); own().then(c => c.put(req, copy)) } return res }).catch(() => req.mode === 'navigate' ? own().then(c => c.match(/^pad//.test(rel) ? './pad/' : './')) : Response.error())))
+  e.respondWith(own().then(c => c.match(req, { ignoreSearch: true })).then(hit => hit || caches.keys().then(ks => ks.filter(k => k.startsWith('sempan-')).reduce((p, k) => p.then(h => h || caches.open(k).then(c => c.match(req, { ignoreSearch: true }))), Promise.resolve(undefined)))).then(hit => hit || fetch(req).then(res => { if (res.ok) { const copy = res.clone(); own().then(c => c.put(req, copy)) } return res }).catch(() => req.mode === 'navigate' ? own().then(c => c.match(/^pad\//.test(rel) ? './pad/' : './')) : Response.error())))
 })
