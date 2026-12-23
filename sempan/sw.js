@@ -1,6 +1,6 @@
 // 셈판 오프라인 캐시 (자동 생성)
-const CACHE = 'sempan-mxx8b1sz'
-const FILES = ["./","./pad/","./assets/main-DhbAtYoM.js","./assets/main-gsjPgk-3.css","./assets/pad-CQsfFFy6.js","./assets/pad-DpuExMXK.css","./assets/selftest-CDtCIbDv.js","./assets/xlsx-WxVLzIa8.js","./icons/icon-192.png","./icons/icon-512-maskable.png","./icons/icon-512.png","./icons/icon.svg","./index.html","./manifest.webmanifest","./pad/index.html","./pad/manifest.webmanifest"]
+const CACHE = 'sempan-mxy2p8mq'
+const FILES = ["./","./pad/","./assets/main-Ddaymeex.js","./assets/main-gsjPgk-3.css","./assets/pad-C0hdAs0Z.css","./assets/pad-C3OqZHKw.js","./assets/selftest-7L1fn70x.js","./assets/xlsx-B4dSmKBu.js","./icons/icon-192.png","./icons/icon-512-maskable.png","./icons/icon-512.png","./icons/icon.svg","./index.html","./manifest.webmanifest","./pad/index.html","./pad/manifest.webmanifest"]
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())) })
 // 바로 앞 판의 캐시는 하나 남겨 둔다: 이미 열려 있던 옛 화면이 수식 편집기 같은 나중 파일을 계속 불러올 수 있게
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => { const old = ks.filter(k => k.startsWith('sempan-') && k !== CACHE).sort((a, b) => parseInt(b.slice(7), 36) - parseInt(a.slice(7), 36)); return Promise.all([...old.slice(1)].map(k => caches.delete(k))) }).then(() => self.clients.claim())) })
@@ -12,5 +12,5 @@ self.addEventListener('fetch', e => {
   if (rel == null || (/^[^?#]*\//.test(rel) && !/^(assets|icons|pad)\//.test(rel))) return
   // 지금 판의 캐시를 먼저 본다. caches.match 는 먼저 만든(옛) 캐시부터 찾으므로 그대로 쓰면 한 판 늦은 화면이 나온다
   const own = () => caches.open(CACHE)
-  e.respondWith(own().then(c => c.match(req, { ignoreSearch: true })).then(hit => hit || caches.keys().then(ks => ks.filter(k => k.startsWith('sempan-')).reduce((p, k) => p.then(h => h || caches.open(k).then(c => c.match(req, { ignoreSearch: true }))), Promise.resolve(undefined)))).then(hit => hit || fetch(req).then(res => { if (res.ok) { const copy = res.clone(); own().then(c => c.put(req, copy)) } return res }).catch(() => req.mode === 'navigate' ? own().then(c => c.match(/^pad\//.test(rel) ? './pad/' : './')) : Response.error())))
+  e.respondWith(own().then(c => c.match(req, { ignoreSearch: true })).then(hit => hit || caches.keys().then(ks => ks.filter(k => k.startsWith('sempan-')).reduce((p, k) => p.then(h => h || caches.open(k).then(c => c.match(req, { ignoreSearch: true }))), Promise.resolve(undefined)))).then(hit => hit || fetch(req).then(res => { if (res.ok) { const copy = res.clone(); own().then(c => c.put(req, copy)) } return res }).catch(() => req.mode === 'navigate' ? own().then(c => c.match(/^pad(\/|$|[?#])/.test(rel) ? './pad/' : './')) : Response.error())))
 })
