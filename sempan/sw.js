@@ -1,6 +1,6 @@
 // 셈판 오프라인 캐시 (자동 생성)
-const CACHE = 'sempan-mxy2p8mq'
-const FILES = ["./","./pad/","./assets/main-Ddaymeex.js","./assets/main-gsjPgk-3.css","./assets/pad-C0hdAs0Z.css","./assets/pad-C3OqZHKw.js","./assets/selftest-7L1fn70x.js","./assets/xlsx-B4dSmKBu.js","./icons/icon-192.png","./icons/icon-512-maskable.png","./icons/icon-512.png","./icons/icon.svg","./index.html","./manifest.webmanifest","./pad/index.html","./pad/manifest.webmanifest"]
+const CACHE = 'sempan-my0kswsb'
+const FILES = ["./","./pad/","./assets/jszip.min-BlIhlLC2.js","./assets/main-Bv8EwuPT.js","./assets/main-DTdkUcJQ.css","./assets/pad-Cz7D-Om_.css","./assets/pad-h04QdoDR.js","./assets/selftest-oSse-qRm.js","./assets/xlsx-BL-UmBsg.js","./icons/icon-192.png","./icons/icon-512-maskable.png","./icons/icon-512.png","./icons/icon.svg","./index.html","./manifest.webmanifest","./pad/index.html","./pad/manifest.webmanifest"]
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())) })
 // 바로 앞 판의 캐시는 하나 남겨 둔다: 이미 열려 있던 옛 화면이 수식 편집기 같은 나중 파일을 계속 불러올 수 있게
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => { const old = ks.filter(k => k.startsWith('sempan-') && k !== CACHE).sort((a, b) => parseInt(b.slice(7), 36) - parseInt(a.slice(7), 36)); return Promise.all([...old.slice(1)].map(k => caches.delete(k))) }).then(() => self.clients.claim())) })
