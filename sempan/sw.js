@@ -1,6 +1,6 @@
 // 셈판 오프라인 캐시 (자동 생성)
-const CACHE = 'sempan-my183bd7'
-const FILES = ["./","./pad/","./assets/jszip.min-BlIhlLC2.js","./assets/main-Bv8EwuPT.js","./assets/main-DTdkUcJQ.css","./assets/pad-Cz7D-Om_.css","./assets/pad-h04QdoDR.js","./assets/selftest-oSse-qRm.js","./assets/xlsx-BL-UmBsg.js","./icons/icon-192.png","./icons/icon-512-maskable.png","./icons/icon-512.png","./icons/icon.svg","./index.html","./manifest.webmanifest","./pad/index.html","./pad/manifest.webmanifest"]
+const CACHE = 'sempan-my2mynl0'
+const FILES = ["./","./pad/","./assets/jszip.min-B-giBSt6.js","./assets/main-CdfTEWAX.css","./assets/main-GF-qwy-_.js","./assets/pad-BY4brci4.js","./assets/pad-Cqiv86RW.css","./assets/selftest-CB_ZHJvX.js","./assets/xlsx-BeaBaM6z.js","./icons/icon-192.png","./icons/icon-512-maskable.png","./icons/icon-512.png","./icons/icon.svg","./index.html","./manifest.webmanifest","./pad/index.html","./pad/manifest.webmanifest"]
 // 새 판을 받을 때 브라우저 HTTP 캐시(깃허브 페이지는 10분)를 거치지 않는다: 거치면 새 캐시에 옛 index.html 이 들어가 한 판 늦은 화면이 계속 나온다
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())) })
 // 바로 앞 판의 캐시는 하나 남겨 둔다: 이미 열려 있던 옛 화면이 수식 편집기 같은 나중 파일을 계속 불러올 수 있게
