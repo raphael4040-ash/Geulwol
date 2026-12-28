@@ -10,9 +10,9 @@
 <meta name="color-scheme" content="only light"><!-- 크롬의 자동 어둡게 바꾸기가 격자·색을 뒤집지 않게 -->
 <script>window.__SEMPAN_PAD = true /* 패드용 화면 표시: main.js 보다 먼저 */</script>
 <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="../assets/pad-BY4brci4.js"></script>
-  <link rel="modulepreload" crossorigin href="../assets/main-GF-qwy-_.js">
-  <link rel="stylesheet" crossorigin href="../assets/main-CdfTEWAX.css">
+  <script type="module" crossorigin src="../assets/pad-Dff6hes0.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/main-CBcuYRCu.js">
+  <link rel="stylesheet" crossorigin href="../assets/main-CSc1g41H.css">
   <link rel="stylesheet" crossorigin href="../assets/pad-Cqiv86RW.css">
 </head>
 <body class="pad">
@@ -154,11 +154,22 @@
         <button data-cmd="chartDoughnut" class="big" title="도넛형 차트"><span class="ico ich">◎</span>도넛</button>
         <button data-cmd="chartScatter" class="big" title="분산형 차트"><span class="ico ich">⁘</span>분산형</button>
       </div><div class="glabel">차트</div></div>
+      <div class="group"><div class="row">
+        <button data-cmd="picture" class="big" title="그림 파일 넣기 (파일을 시트에 끌어다 놓거나, 복사한 그림을 붙여넣어도 됩니다)"><span class="ico">🖼</span>그림</button>
+        <button data-menu="shapes" class="big" title="도형·선·화살표 넣기"><span class="ico ich">◇</span>도형 ▾</button>
+        <button data-cmd="textBox" class="big" title="텍스트 상자 넣기"><span class="ico ich">A</span>텍스트 상자</button>
+      </div><div class="glabel">그림·도형</div></div>
+      <div class="group"><div class="row">
+        <button data-menu="table" class="big" title="고른 데이터를 표로 만들기. 표 안에서는 색·필터·해제"><span class="ico ich">▦</span>표 ▾</button>
+      </div><div class="glabel">표</div></div>
       <div class="group"><div class="col">
-        <button data-cmd="chartEdit" title="선택한 차트 편집 (차트를 두 번 눌러도 됩니다)">✎ 차트 편집</button>
-        <button data-cmd="chartDelete" title="선택한 차트 삭제 (Delete)">✕ 차트 삭제</button>
-      </div><div class="glabel">선택한 차트</div></div>
-      <div class="group note"><div>데이터 범위를 선택하고 차트 종류를 누르세요. 차트는 끌어서 옮기고, 모서리를 끌어 크기를 바꿉니다.</div></div>
+        <button data-cmd="chartEdit" title="고른 차트·그림·도형 편집 (두 번 눌러도 됩니다)">✎ 편집</button>
+        <button data-cmd="chartDelete" title="고른 차트·그림·도형 삭제 (Delete)">✕ 삭제</button>
+      </div><div class="col">
+        <button data-cmd="objFront" title="다른 것 위로">⬒ 맨 앞으로</button>
+        <button data-cmd="objBack" title="다른 것 아래로">⬓ 맨 뒤로</button>
+      </div><div class="glabel">선택한 차트·그림·도형</div></div>
+      <div class="group note"><div>차트는 데이터 범위를 고르고 종류를 누르세요. 차트·그림·도형은 끌어서 옮기고, 모서리를 끌어 크기를 바꿉니다.</div></div>
     </div>
     <div class="panel" data-panel="layout" hidden>
       <div class="group"><div class="row">
@@ -290,5 +301,6 @@
 <div id="busy" hidden><div class="spin"></div><span></span></div>
   <div id="toast" hidden></div>
 <input type="file" id="fileinput" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,text/comma-separated-values,application/vnd.ms-excel,text/plain,application/octet-stream" hidden>
+  <input type="file" id="picinput" accept="image/*" multiple hidden>
 </body>
 </html>
