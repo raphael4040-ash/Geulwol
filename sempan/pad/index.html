@@ -10,10 +10,10 @@
 <meta name="color-scheme" content="only light"><!-- 크롬의 자동 어둡게 바꾸기가 격자·색을 뒤집지 않게 -->
 <script>window.__SEMPAN_PAD = true /* 패드용 화면 표시: main.js 보다 먼저 */</script>
 <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="../assets/pad-Dff6hes0.js"></script>
-  <link rel="modulepreload" crossorigin href="../assets/main-CBcuYRCu.js">
-  <link rel="stylesheet" crossorigin href="../assets/main-CSc1g41H.css">
-  <link rel="stylesheet" crossorigin href="../assets/pad-Cqiv86RW.css">
+  <script type="module" crossorigin src="../assets/pad-BFxSI4nY.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/main-NNGrSzS2.js">
+  <link rel="stylesheet" crossorigin href="../assets/main-Cr4ZEEF3.css">
+  <link rel="stylesheet" crossorigin href="../assets/pad-Cq_YS9cm.css">
 </head>
 <body class="pad">
 <div id="app">
@@ -153,6 +153,7 @@
         <button data-cmd="chartPie" class="big" title="원형 차트"><span class="ico ich">◔</span>원형</button>
         <button data-cmd="chartDoughnut" class="big" title="도넛형 차트"><span class="ico ich">◎</span>도넛</button>
         <button data-cmd="chartScatter" class="big" title="분산형 차트"><span class="ico ich">⁘</span>분산형</button>
+        <button data-cmd="chartCombo" class="big" title="혼합 차트 (막대와 꺾은선을 한 차트에)"><span class="ico ich"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 18V11h3v7zM8.5 18V8h3v10zM14 18v-6h3v6z" fill="currentColor" opacity=".55"/><path d="M2 8l6-4 5 3 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>혼합</button>
       </div><div class="glabel">차트</div></div>
       <div class="group"><div class="row">
         <button data-cmd="picture" class="big" title="그림 파일 넣기 (파일을 시트에 끌어다 놓거나, 복사한 그림을 붙여넣어도 됩니다)"><span class="ico">🖼</span>그림</button>
@@ -162,6 +163,13 @@
       <div class="group"><div class="row">
         <button data-menu="table" class="big" title="고른 데이터를 표로 만들기. 표 안에서는 색·필터·해제"><span class="ico ich">▦</span>표 ▾</button>
       </div><div class="glabel">표</div></div>
+      <div class="group"><div class="row">
+        <button data-cmd="noteEdit" class="big" title="고른 칸에 메모 달기·고치기 (Shift+F2)"><span class="ico">🗨</span>메모</button>
+        <div class="col">
+          <button data-cmd="noteDel" title="고른 칸의 메모 지우기">✕ 메모 지우기</button>
+          <button data-cmd="noteNext" title="다음 메모가 있는 칸으로">→ 다음 메모</button>
+        </div>
+      </div><div class="glabel">메모</div></div>
       <div class="group"><div class="col">
         <button data-cmd="chartEdit" title="고른 차트·그림·도형 편집 (두 번 눌러도 됩니다)">✎ 편집</button>
         <button data-cmd="chartDelete" title="고른 차트·그림·도형 삭제 (Delete)">✕ 삭제</button>
