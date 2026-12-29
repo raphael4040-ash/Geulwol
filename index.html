@@ -8,8 +8,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
 <style id="page-style"></style>
-  <script type="module" crossorigin src="./assets/main-B7mO6y9K.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/main-BtBrt1OW.css">
+  <script type="module" crossorigin src="./assets/main-CIthn3w8.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-DL1yw91T.css">
 </head>
 <body>
 <div id="app">
@@ -101,11 +101,12 @@
       </div><div class="glabel">편집</div></div>
     </div>
     <div class="panel" data-panel="insert" hidden>
-      <div class="group"><div class="row"><button data-cmd="pageBreak" class="big" title="쪽 나눔 (Ctrl+Enter)"><span class="ico">⤓</span>쪽 나눔</button></div><div class="glabel">페이지</div></div>
+      <div class="group"><div class="row"><button data-cmd="pageBreak" class="big" title="쪽 나눔 (Ctrl+Enter)"><span class="ico">⤓</span>쪽 나눔</button><button data-cmd="mergeDocs" class="big" title="다른 워드 파일을 커서 자리에 통째로 넣습니다. 여러 개를 한 번에 고를 수 있습니다"><span class="ico">⧉</span>문서 넣기</button></div><div class="glabel">페이지·문서</div></div>
       <div class="group"><div class="row"><button data-cmd="tableMenu" class="big" title="표 삽입"><span class="ico">▦</span>표 ▾</button></div><div class="glabel">표</div></div>
       <div class="group"><div class="row"><button data-cmd="imageFile" class="big" title="그림 삽입 (붙여넣기·끌어다 놓기도 됩니다)"><span class="ico">🖼</span>그림</button></div><div class="glabel">그림</div></div>
       <div class="group"><div class="row"><button data-cmd="textBox" class="big" title="종이 위 아무 데나 놓는 글 상자"><span class="ico">🄰</span>글상자</button><button data-cmd="shapeMenu" class="big" title="선·화살표·네모·동그라미·말풍선"><span class="ico">◇</span>도형 ▾</button></div><div class="glabel">글상자·도형</div></div>
-      <div class="group"><div class="row"><button data-cmd="equation" class="big" title="수식 (Alt+=) · LaTeX로 입력, 본문에서 $...$도 됩니다"><span class="ico">∑</span>수식</button></div><div class="glabel">수식</div></div>
+      <div class="group"><div class="row"><button data-cmd="equation" class="big" title="수식 (Alt+=) · LaTeX로 입력, 본문에서 $...$도 됩니다"><span class="ico">∑</span>수식</button><button data-cmd="eqNumber" class="big" title="수식 오른쪽 끝에 (1), (2) 번호를 붙입니다. 한 번 더 누르면 뗍니다"><span class="ico">⑴</span>수식 번호</button></div><div class="glabel">수식</div></div>
+      <div class="group"><div class="row"><button data-cmd="quickText" class="big" title="짧은 말을 치면 등록해 둔 긴 글로 바뀝니다. 글을 고른 채 누르면 그 글을 등록합니다"><span class="ico">⚡</span>빠른 문구</button></div><div class="glabel">빠른 문구</div></div>
       <div class="group"><div class="row"><button data-cmd="link" class="big" title="링크 (Ctrl+K)"><span class="ico">🔗</span>링크</button></div><div class="glabel">링크</div></div>
       <div class="group"><div class="row">
         <button data-cmd="editHeader" class="big" title="머리글 편집 (위쪽 여백을 두 번 클릭해도 됩니다)"><span class="ico">▔</span>머리글</button>
@@ -146,7 +147,7 @@
     <div class="panel" data-panel="refs" hidden>
       <div class="group"><div class="row"><button data-cmd="tocInsert" class="big" title="제목 1~3을 모아 커서 자리에 목차를 넣습니다"><span class="ico">≣</span>목차 넣기</button><button data-cmd="tocUpdate" class="big" title="제목과 쪽 번호를 다시 모읍니다"><span class="ico">⟳</span>목차 업데이트</button></div><div class="glabel">목차</div></div>
       <div class="group"><div class="row"><button data-cmd="footnote" class="big" title="각주 넣기 (Ctrl+Alt+F)"><span class="ico">¹</span>각주 넣기</button><button data-cmd="endnote" class="big" title="미주 넣기 (Ctrl+Alt+D)"><span class="ico">ⁱ</span>미주 넣기</button></div><div class="glabel">각주</div></div>
-      <div class="group"><div class="row"><button data-cmd="captionInsert" class="big" title="그림·표·수식에 번호 붙은 캡션을 넣습니다"><span class="ico">▭</span>캡션 넣기</button><button data-cmd="xrefInsert" class="big" title="본문에 '그림 2'처럼 캡션을 가리키는 참조를 넣습니다"><span class="ico">↗</span>상호 참조</button></div><div class="glabel">캡션</div></div>
+      <div class="group"><div class="row"><button data-cmd="captionInsert" class="big" title="그림·표·수식에 번호 붙은 캡션을 넣습니다"><span class="ico">▭</span>캡션 넣기</button><button data-cmd="xrefInsert" class="big" title="본문에 '그림 2', '(1)'처럼 그림·표·수식 번호를 가리키는 참조를 넣습니다"><span class="ico">↗</span>상호 참조</button></div><div class="glabel">캡션</div></div>
     </div>
     <div class="panel" data-panel="review" hidden>
       <div class="group"><div class="col"><button data-cmd="find">🔍 찾기</button><button data-cmd="replace">⇄ 바꾸기</button></div><div class="glabel">찾기</div></div>
