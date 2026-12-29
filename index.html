@@ -8,8 +8,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
 <style id="page-style"></style>
-  <script type="module" crossorigin src="./assets/main-NqQ1CLF-.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/main-B9F4tQhV.css">
+  <script type="module" crossorigin src="./assets/main-B7mO6y9K.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-BtBrt1OW.css">
 </head>
 <body>
 <div id="app">
@@ -34,6 +34,7 @@
     <button data-tab="view" class="tab">보기</button>
     <button data-tab="table" class="tab ctx" hidden>표 디자인·레이아웃</button>
     <button data-tab="picture" class="tab ctx" hidden>그림 서식</button>
+    <button data-tab="shape" class="tab ctx" hidden>도형 서식</button>
   </nav>
   <section id="ribbon">
     <div class="panel" data-panel="home">
@@ -103,6 +104,7 @@
       <div class="group"><div class="row"><button data-cmd="pageBreak" class="big" title="쪽 나눔 (Ctrl+Enter)"><span class="ico">⤓</span>쪽 나눔</button></div><div class="glabel">페이지</div></div>
       <div class="group"><div class="row"><button data-cmd="tableMenu" class="big" title="표 삽입"><span class="ico">▦</span>표 ▾</button></div><div class="glabel">표</div></div>
       <div class="group"><div class="row"><button data-cmd="imageFile" class="big" title="그림 삽입 (붙여넣기·끌어다 놓기도 됩니다)"><span class="ico">🖼</span>그림</button></div><div class="glabel">그림</div></div>
+      <div class="group"><div class="row"><button data-cmd="textBox" class="big" title="종이 위 아무 데나 놓는 글 상자"><span class="ico">🄰</span>글상자</button><button data-cmd="shapeMenu" class="big" title="선·화살표·네모·동그라미·말풍선"><span class="ico">◇</span>도형 ▾</button></div><div class="glabel">글상자·도형</div></div>
       <div class="group"><div class="row"><button data-cmd="equation" class="big" title="수식 (Alt+=) · LaTeX로 입력, 본문에서 $...$도 됩니다"><span class="ico">∑</span>수식</button></div><div class="glabel">수식</div></div>
       <div class="group"><div class="row"><button data-cmd="link" class="big" title="링크 (Ctrl+K)"><span class="ico">🔗</span>링크</button></div><div class="glabel">링크</div></div>
       <div class="group"><div class="row">
@@ -169,6 +171,10 @@
         <button data-cmd="splitCell" title="병합된 셀을 나눔">셀 분할</button>
       </div><div class="glabel">병합</div></div>
       <div class="group"><div class="col">
+        <div class="row"><button data-cmd="sortAsc" title="커서가 있는 열을 기준으로 작은 값부터 (가나다, 1·2·3)">↓ 오름차순</button><button data-cmd="sortDesc" title="커서가 있는 열을 기준으로 큰 값부터">↑ 내림차순</button><button data-cmd="sortMenu" title="기준 열·종류·제목 행을 골라 정렬">⇅ 정렬 ▾</button></div>
+        <div class="row"><button data-cmd="sumCell" title="이 칸에 합계 넣기 (위나 왼쪽의 숫자). 숫자가 바뀌면 저절로 다시 셈합니다">Σ 합계</button><button data-cmd="avgCell" title="이 칸에 평균 넣기">x̄ 평균</button><button data-cmd="calcMenu" title="합계 행·열 더하기, 개수·최대·최소, 소수 자리, 식 넣기">계산 ▾</button></div>
+      </div><div class="glabel">정렬·계산</div></div>
+      <div class="group"><div class="col">
         <div class="row"><button data-cmd="bordersAll" title="모든 테두리">▦ 모두</button><button data-cmd="bordersOuter" title="바깥쪽 테두리">▢ 바깥쪽</button><button data-cmd="bordersNone" title="테두리 없음">⬚ 없음</button><button data-cmd="borderMenu" title="고른 칸마다 선 모양·굵기·색을 다르게">✎ 테두리 ▾</button></div>
         <div class="row"><span class="split"><button data-cmd="shadeApply" class="colorbtn" title="셀 음영"><span>▧</span><i id="shadebar"></i></button><button data-cmd="shadeMenu" class="arrow" title="셀 음영 색">▾</button></span><button data-cmd="padDialog" title="고른 칸이나 표 전체의 안쪽 여백">▫ 칸 여백…</button><button data-cmd="tstyleMenu" title="머리글 행·줄무늬 색을 한 번에">▤ 표 스타일 ▾</button></div>
       </div><div class="glabel">테두리·음영</div></div>
@@ -197,6 +203,36 @@
       <div class="group"><div class="col">
         <label>대체 글 <input id="img-alt" placeholder="그림 설명" spellcheck="false"></label>
       </div><div class="glabel">접근성</div></div>
+    </div>
+    <div class="panel" data-panel="shape" hidden>
+      <div class="group"><div class="col">
+        <button data-cmd="shpText" title="도형 안에 글 쓰기 (Enter 또는 두 번 누르기)">가 글 고치기</button>
+        <button data-cmd="shpChange" title="크기·색·글은 그대로 두고 모양만 바꾸기">◇ 모양 바꾸기 ▾</button>
+      </div><div class="glabel">도형</div></div>
+      <div class="group"><div class="col">
+        <div class="row"><button data-cmd="shpFill" title="안쪽 색과 투명도">▧ 채우기 ▾</button><button data-cmd="shpQuick" title="채우기·선·글자색을 한 번에">▤ 빠른 모양 ▾</button></div>
+        <div class="row"><button data-cmd="shpLine" title="선 색·굵기·모양, 화살표 끝">✎ 선·화살표 ▾</button></div>
+      </div><div class="glabel">색·선</div></div>
+      <div class="group"><div class="col">
+        <div class="row"><button data-cmd="shpTop" title="글을 위쪽에">⬆ 위</button><button data-cmd="shpMid" title="글을 가운데에">↕ 가운데</button><button data-cmd="shpBot" title="글을 아래쪽에">⬇ 아래</button></div>
+        <button data-cmd="shpIns" title="글과 도형 선 사이 간격">▫ 안쪽 여백…</button>
+      </div><div class="glabel">도형 안 글</div></div>
+      <div class="group"><div class="col">
+        <label>자리 <select id="shp-wrap"><option value="front">글 앞</option><option value="behind">글 뒤</option><option value="inline">줄 안 (글자처럼)</option><option value="left">왼쪽 · 글이 옆으로</option><option value="right">오른쪽 · 글이 옆으로</option><option value="tb">위아래로만 글</option></select></label>
+        <div class="row"><button data-cmd="shpFront" title="겹친 도형 중 맨 위로">⬒ 맨 앞</button><button data-cmd="shpBack" title="겹친 도형 중 맨 아래로">⬓ 뒤로</button><button data-cmd="shpAlign" title="본문·쪽에 맞춰 놓기">⌖ 맞춤 ▾</button></div>
+      </div><div class="glabel">배치</div></div>
+      <div class="group"><div class="col">
+        <label>너비 <input type="number" id="shp-w" min="0" step="1"> mm</label>
+        <label>높이 <input type="number" id="shp-h" min="0" step="1"> mm</label>
+      </div><div class="glabel">크기</div></div>
+      <div class="group"><div class="col">
+        <div class="row"><button data-cmd="shpRotL" title="왼쪽으로 90도">↺ 90°</button><button data-cmd="shpRotR" title="오른쪽으로 90도">↻ 90°</button><label>각도 <input type="number" id="shp-rot" step="1" min="-360" max="360"> °</label></div>
+        <div class="row"><button data-cmd="shpFlipH" title="좌우로 뒤집기">⇋ 좌우</button><button data-cmd="shpFlipV" title="위아래로 뒤집기">⇅ 상하</button></div>
+      </div><div class="glabel">돌리기</div></div>
+      <div class="group"><div class="col">
+        <div class="row"><button data-cmd="shpDup" title="같은 도형을 하나 더">⧉ 복제</button><button data-cmd="shpUngroup" title="워드에서 묶은 도형을 하나씩 나누기">묶음 풀기</button><button data-cmd="shpDel" title="도형 지우기 (Delete)">🗑 지우기</button></div>
+        <label>대체 글 <input id="shp-alt" placeholder="도형 설명" spellcheck="false"></label>
+      </div><div class="glabel">편집</div></div>
     </div>
     <div class="panel" data-panel="view" hidden>
       <div class="group"><div class="row">
