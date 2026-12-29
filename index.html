@@ -8,8 +8,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
 <style id="page-style"></style>
-  <script type="module" crossorigin src="./assets/main-CIthn3w8.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/main-DL1yw91T.css">
+  <script type="module" crossorigin src="./assets/main-DDtO9-yE.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-Bpk2Mphd.css">
 </head>
 <body>
 <div id="app">
@@ -148,12 +148,14 @@
       <div class="group"><div class="row"><button data-cmd="tocInsert" class="big" title="제목 1~3을 모아 커서 자리에 목차를 넣습니다"><span class="ico">≣</span>목차 넣기</button><button data-cmd="tocUpdate" class="big" title="제목과 쪽 번호를 다시 모읍니다"><span class="ico">⟳</span>목차 업데이트</button></div><div class="glabel">목차</div></div>
       <div class="group"><div class="row"><button data-cmd="footnote" class="big" title="각주 넣기 (Ctrl+Alt+F)"><span class="ico">¹</span>각주 넣기</button><button data-cmd="endnote" class="big" title="미주 넣기 (Ctrl+Alt+D)"><span class="ico">ⁱ</span>미주 넣기</button></div><div class="glabel">각주</div></div>
       <div class="group"><div class="row"><button data-cmd="captionInsert" class="big" title="그림·표·수식에 번호 붙은 캡션을 넣습니다"><span class="ico">▭</span>캡션 넣기</button><button data-cmd="xrefInsert" class="big" title="본문에 '그림 2', '(1)'처럼 그림·표·수식 번호를 가리키는 참조를 넣습니다"><span class="ico">↗</span>상호 참조</button></div><div class="glabel">캡션</div></div>
+      <div class="group"><div class="row"><button data-cmd="citeInsert" class="big" title="본문에 [1]처럼 문헌 번호를 넣고, 문서 끝에 참고문헌 목록을 만듭니다. 번호는 저절로 맞춰집니다"><span class="ico" style="font-size:15px">[1]</span>인용 넣기</button><button data-cmd="refGo" class="big" title="문서 끝의 참고문헌 목록으로 갑니다. 문헌 글은 목록에서 바로 고칩니다"><span class="ico">≡</span>문헌 목록</button></div><div class="glabel">참고문헌</div></div>
     </div>
     <div class="panel" data-panel="review" hidden>
       <div class="group"><div class="col"><button data-cmd="find">🔍 찾기</button><button data-cmd="replace">⇄ 바꾸기</button></div><div class="glabel">찾기</div></div>
       <div class="group"><div class="col"><button data-cmd="spellToggle" id="b-spell" title="브라우저 기본 맞춤법 검사를 켜고 끕니다">ᵃᵇᶜ 맞춤법 검사</button><label>이름 <input id="rv-name" size="8" spellcheck="false" title="메모와 변경 내용에 붙는 이름"></label></div><div class="glabel">언어·이름</div></div>
       <div class="group"><div class="row"><button data-cmd="cmNew" class="big" title="새 메모 (Ctrl+Alt+M)"><span class="ico">💬</span>새 메모</button><div class="col"><button data-cmd="cmPrev" title="이전 메모">◀ 이전</button><button data-cmd="cmNext" title="다음 메모">다음 ▶</button></div><div class="col"><button data-cmd="cmDelete" title="커서가 있는 메모 삭제">메모 삭제</button><button data-cmd="cmPane" id="b-cmpane" title="오른쪽 메모 창 보이기/숨기기">메모 창</button></div></div><div class="glabel">메모</div></div>
       <div class="group"><div class="row"><button data-cmd="trackToggle" id="b-track" class="big" title="변경 내용 추적 (Ctrl+Shift+E)"><span class="ico">✎</span>변경 내용 추적</button><div class="col"><button data-cmd="tcPrev" title="이전 변경">◀ 이전</button><button data-cmd="tcNext" title="다음 변경">다음 ▶</button></div><div class="col"><div class="row"><button data-cmd="tcAccept" title="이 변경 수락">✔ 수락</button><button data-cmd="tcReject" title="이 변경 거부">✘ 거부</button></div><div class="row"><button data-cmd="tcAcceptAll">모두 수락</button><button data-cmd="tcRejectAll">모두 거부</button></div></div></div><div class="glabel">변경 내용</div></div>
+      <div class="group"><div class="row"><button data-cmd="compareDocs" class="big" title="두 워드 파일에서 달라진 곳을 변경 표시로 담은 새 문서를 만듭니다. 원래 파일은 바뀌지 않습니다"><span class="ico">⇄</span>문서 비교</button><button data-cmd="versions" class="big" title="저장할 때마다 이 기기에 남겨 둔 판을 보고, 그때로 되돌립니다"><span class="ico">🕘</span>이전 판</button></div><div class="glabel">비교·되돌리기</div></div>
     </div>
     <div class="panel" data-panel="table" hidden>
       <div class="group"><div class="col">
@@ -271,6 +273,7 @@
       <button data-cmd="open">열기 <small>Ctrl+O</small></button>
       <button data-cmd="save">저장 <small>Ctrl+S</small></button>
       <button data-cmd="saveAs">다른 이름으로 저장 <small>F12</small></button>
+      <button data-cmd="versions">이전 판 보기·되돌리기</button>
       <button data-cmd="printPreview">인쇄 미리보기·인쇄 <small>Ctrl+P</small></button>
       <button data-cmd="pdf">PDF로 내보내기</button>
       <button data-cmd="tplSave">서식 파일로 저장</button>
